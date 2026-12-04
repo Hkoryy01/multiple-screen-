@@ -1,0 +1,56 @@
+[
+  {
+    "visible": 100,
+    "fps": 23.96,
+    "seconds": 2,
+    "dropped": 0,
+    "canvas": "358x408",
+    "renderer": "Canvas 2D",
+    "count": 100
+  },
+  {
+    "visible": 500,
+    "fps": 23.94,
+    "seconds": 2,
+    "dropped": 0,
+    "canvas": "358x408",
+    "renderer": "Canvas 2D",
+    "count": 500
+  },
+  {
+    "visible": 1000,
+    "fps": 23.94,
+    "seconds": 2.01,
+    "dropped": 0,
+    "canvas": "358x408",
+    "renderer": "Canvas 2D",
+    "count": 1000
+  },
+  {
+    "visible": 2500,
+    "fps": 23.94,
+    "seconds": 2.01,
+    "dropped": 0,
+    "canvas": "358x408",
+    "renderer": "Canvas 2D",
+    "count": 2500
+  },
+  {
+    "visible": 5000,
+    "fps": 24.45,
+    "seconds": 2,
+    "dropped": 0,
+    "canvas": "358x408",
+    "renderer": "Canvas 2D",
+    "count": 5000
+  },
+  {
+    "visible": 10000,
+    "fps": 23.95,
+    "seconds": 2,
+    "dropped": 0,
+    "canvas": "358x408",
+    "renderer": "Canvas 2D",
+    "count": 10000
+  }
+]
