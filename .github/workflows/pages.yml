@@ -40,3 +40,18 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify published first-party website and version
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          for attempt in $(seq 1 15); do
+            if curl -fsSL --max-time 20 "${PAGE_URL%/}/?verify=${GITHUB_SHA}" -o /tmp/ms-published.html && grep -q 'MULTIMEDIA DASHBOARD v0.2.1' /tmp/ms-published.html && grep -q 'id="shareMock"' /tmp/ms-published.html; then
+              curl -fsSL --max-time 20 "${PAGE_URL%/}/mock-reels.html" -o /tmp/ms-mock.html
+              grep -q 'Mock Reels' /tmp/ms-mock.html
+              echo 'Published version and first-party mock page verified.'
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

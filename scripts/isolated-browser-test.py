@@ -11,6 +11,15 @@ from playwright.sync_api import sync_playwright, expect
 import os
 import shutil
 import json
+import time
+
+def wait_until(page, expression, timeout):
+    deadline = time.monotonic() + timeout / 1000
+    while time.monotonic() < deadline:
+        if page.evaluate(expression):
+            return
+        page.wait_for_timeout(100)
+    raise AssertionError(f'Condition timed out: {expression}; status={page.locator("#status").inner_text()}; error={page.locator("#error").inner_text()}')
 
 ROOT = Path(__file__).resolve().parents[1] / "www"
 
@@ -66,9 +75,9 @@ def run():
                 other.goto(origin + "/")
                 expect(other.locator("#offlineMode")).to_have_attribute("aria-pressed", "true")
                 other.locator("#demo").click()
-                other.wait_for_function("document.querySelector('#video').readyState >= 2", timeout=20000)
+                wait_until(other, "document.querySelector('#video').readyState >= 2", timeout=20000)
                 other.locator("#play").click()
-                other.wait_for_function("document.querySelector('#video').currentTime > 0.1", timeout=15000)
+                wait_until(other, "document.querySelector('#video').currentTime > 0.1", timeout=15000)
                 for n in (1000, 10000):
                     other.locator("#count").fill(str(n))
                     other.locator("#fit").click()
@@ -91,17 +100,17 @@ def run():
                 expect(other.locator("#playerMount iframe")).to_have_count(0)
                 expect(other.locator("#url")).to_have_value("")
                 other.locator("#shareMock").click()
-                other.wait_for_function("mockWall && document.querySelector('#video').currentTime > 0.1", timeout=20000)
+                wait_until(other, "mockWall && document.querySelector('#video').currentTime > 0.1", timeout=20000)
                 expect(other.locator("#visible")).to_have_text("10000", timeout=15000)
                 assert other.locator("#playerMount iframe").count() == 0
                 assert other.evaluate("mockFrame.width === 360 && mockFrame.height === 640 && mockCtx.getImageData(10,10,1,1).data[3] === 255")
                 other.locator("#pause").click()
                 assert other.locator("#video").evaluate("(v) => v.paused")
                 other.locator("#refreshMedia").click()
-                other.wait_for_function("document.querySelector('#video').readyState >= 2", timeout=20000)
+                wait_until(other, "document.querySelector('#video').readyState >= 2", timeout=20000)
                 other.locator("#url").fill(origin + "/demo.mp4")
                 other.locator("#load").click()
-                other.wait_for_function("!mockWall && document.querySelector('#video').currentTime > 0.1", timeout=20000)
+                wait_until(other, "!mockWall && document.querySelector('#video').currentTime > 0.1", timeout=20000)
                 expect(other.locator("#visible")).to_have_text("10000", timeout=15000)
                 other.locator("#endSession").click()
                 assert other.locator("#video").evaluate("(v) => !v.hasAttribute('src') && v.paused")
