@@ -19,7 +19,6 @@ jobs:
         run: |
           test -d "$ANDROID_HOME/platforms/android-35"
           test -d "$ANDROID_HOME/build-tools/35.0.0"
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python3 scripts/generate-assets.py
       - run: npm test
       - run: npm install --no-audit --no-fund
