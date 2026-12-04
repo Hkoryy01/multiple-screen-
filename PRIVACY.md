@@ -1,0 +1,2 @@
+# Privacy and safety
+Local files use browser object URLs; no upload or account registration. Remote source requests occur only when user enters a direct HTTPS media URL, which may disclose network information to the media host. CORS is respected. CSP restricts scripts, media and objects (inline script/style retained for standalone app). Project configuration uses localStorage and excludes media URLs; browser data clearing removes it. No engagement automation, device spoofing, extraction or hidden social sessions. Dependencies for APK packaging must be audited before release.

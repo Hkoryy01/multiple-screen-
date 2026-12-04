@@ -1,0 +1,38 @@
+[
+  {
+    "count": 100,
+    "visible": 100,
+    "fps": 0.0,
+    "metrics": "358\u00d7408 canvas \u00b7 1 active video source \u00b7 360\u00d7640 \u00b7 1 dropped video frames \u00b7 63.5 ms frame interval"
+  },
+  {
+    "count": 500,
+    "visible": 500,
+    "fps": 24.6,
+    "metrics": "304\u00d7347 canvas \u00b7 1 active video source \u00b7 360\u00d7640 \u00b7 1 dropped video frames \u00b7 40.7 ms frame interval"
+  },
+  {
+    "count": 1000,
+    "visible": 1000,
+    "fps": 24.6,
+    "metrics": "304\u00d7347 canvas \u00b7 1 active video source \u00b7 360\u00d7640 \u00b7 1 dropped video frames \u00b7 40.7 ms frame interval"
+  },
+  {
+    "count": 2500,
+    "visible": 2500,
+    "fps": 23.6,
+    "metrics": "304\u00d7347 canvas \u00b7 1 active video source \u00b7 360\u00d7640 \u00b7 1 dropped video frames \u00b7 42.4 ms frame interval"
+  },
+  {
+    "count": 5000,
+    "visible": 5000,
+    "fps": 24.2,
+    "metrics": "304\u00d7347 canvas \u00b7 1 active video source \u00b7 360\u00d7640 \u00b7 1 dropped video frames \u00b7 41.3 ms frame interval"
+  },
+  {
+    "count": 10000,
+    "visible": 10000,
+    "fps": 23.6,
+    "metrics": "304\u00d7347 canvas \u00b7 1 active video source \u00b7 360\u00d7640 \u00b7 1 dropped video frames \u00b7 42.4 ms frame interval"
+  }
+]

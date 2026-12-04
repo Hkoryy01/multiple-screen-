@@ -1,0 +1,1 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const html=fs.readFileSync('www/index.html','utf8');new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);for(const f of ['manifest.json','sw.js','demo.mp4','icon-192.png','icon-512.png'])assert(fs.existsSync('www/'+f),f);console.log('Script syntax and required assets passed');
